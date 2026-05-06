@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Scheduler</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6ff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .box {
+      margin-top: 60px;
+      background: white;
+      width: 350px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #2b4eff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1f37c7;
+    }
+
+    .booking {
+      background: white;
+      margin: 10px auto;
+      width: 350px;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Schedule a Session</h2>
+
+    <input id="name" placeholder="Your Name">
+    <input id="length" placeholder="Session Length (minutes)">
+    
+    <button onclick="addBooking()">Submit</button>
+  </div>
+
+  <h3>Bookings</h3>
+  <div id="list"></div>
+
+  <script>
+    function addBooking() {
+      let name = document.getElementById("name").value;
+      let length = document.getElementById("length").value;
+
+      if (name === "" || length === "") {
+        alert("Please fill in both fields!");
+        return;
+      }
+
+      let div = document.createElement("div");
+      div.className = "booking";
+      div.innerHTML = `
+        <b>Name:</b> ${name}<br>
+        <b>Length:</b> ${length} minutes
+      `;
+
+      document.getElementById("list").appendChild(div);
+
+      document.getElementById("name").value = "";
+      document.getElementById("length").value = "";
+    }
+  </script>
+
+</body>
+</html>
